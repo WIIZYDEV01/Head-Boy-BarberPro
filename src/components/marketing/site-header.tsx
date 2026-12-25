@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { BRAND_SHORT } from "@/lib/brand";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-black/40 backdrop-blur-md">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4">
+    <header className="sticky top-0 z-40 border-b border-border bg-[var(--chrome)] backdrop-blur-md">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4">
         <Link href="/" className="font-serif text-xl tracking-tight text-gold">
           {BRAND_SHORT}
         </Link>
@@ -29,9 +30,12 @@ export function SiteHeader() {
             Profile
           </Link>
         </nav>
-        <Button asChild>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <Button asChild>
             <Link href="/app">Dashboard</Link>
-        </Button>
+          </Button>
+        </div>
       </div>
     </header>
   );

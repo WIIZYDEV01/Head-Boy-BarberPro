@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Outfit, Playfair_Display } from "next/font/google";
-import { Toaster } from "sonner";
 import { AppChrome } from "@/components/media/app-chrome";
+import { AppTheme } from "@/components/theme/theme-provider";
 import { JsonLd } from "@/components/seo/json-ld";
 import { BRAND_NAME } from "@/lib/brand";
 import { DEFAULT_DESCRIPTION, organizationJsonLd, SEO_KEYWORDS, SITE_URL } from "@/lib/seo";
@@ -83,17 +83,18 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 
   return (
-    <html lang="en" className={`${outfit.variable} ${playfair.variable} h-full antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${outfit.variable} ${playfair.variable} h-full antialiased`}>
       <head>
         {supabaseUrl ? <link rel="preconnect" href={supabaseUrl} /> : null}
         <link rel="preconnect" href="https://images.unsplash.com" />
         <link rel="dns-prefetch" href="https://videos.pexels.com" />
         <link rel="dns-prefetch" href="https://assets.mixkit.co" />
       </head>
-      <body className="relative flex min-h-full flex-col bg-transparent text-foreground">
-        <JsonLd data={organizationJsonLd()} />
-        <AppChrome>{children}</AppChrome>
-        <Toaster theme="dark" richColors position="top-right" />
+      <body className="relative flex min-h-full flex-col bg-background text-foreground">
+        <AppTheme>
+          <JsonLd data={organizationJsonLd()} />
+          <AppChrome>{children}</AppChrome>
+        </AppTheme>
       </body>
     </html>
   );

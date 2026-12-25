@@ -84,7 +84,7 @@ export function VideoBackground() {
   }, [ready]);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-black" aria-hidden>
+    <div className="shop-stage pointer-events-none fixed inset-0 z-0 overflow-hidden bg-black" aria-hidden>
       <div
         className="absolute inset-0 scale-110 bg-cover bg-center"
         style={{ backgroundImage: `url(${POSTER})` }}

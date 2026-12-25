@@ -3,7 +3,7 @@ import { BRAND_NAME } from "@/lib/brand";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-white/10 bg-black/30">
+    <footer className="mt-auto border-t border-border bg-[var(--chrome)]">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-10 text-sm text-muted md:flex-row md:items-center md:justify-between">
         <p>© {BRAND_NAME}. Barbing salon booking — BarberPro · BerbingPro.</p>
         <div className="flex gap-4">

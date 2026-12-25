@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { signOutAction } from "@/app/actions/auth";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { BRAND_SHORT } from "@/lib/brand";
 
 export type NavItem = { href: string; label: string };
@@ -69,6 +70,10 @@ export function AppSidebar({
             )}
             <span className="truncate text-sm">{userName}</span>
           </Link>
+          <div className="flex items-center justify-between gap-2 px-1">
+            <span className="text-xs uppercase tracking-wide text-muted">{onNavigate ? "Look" : "Theme"}</span>
+            <ThemeToggle />
+          </div>
           <form action={signOutAction}>
             <Button type="submit" variant="secondary" className="w-full" onClick={onNavigate}>
               Sign out
@@ -83,7 +88,7 @@ export function AppSidebar({
     <>
       <aside
         className={cn(
-          "hidden h-screen shrink-0 border-r border-white/10 bg-black/70 p-4 md:sticky md:top-0 md:flex md:flex-col",
+          "hidden h-screen shrink-0 border-r border-border bg-[var(--chrome)] p-4 md:sticky md:top-0 md:flex md:flex-col",
           collapsed ? "w-16 overflow-hidden" : "w-64",
         )}
       >
@@ -98,20 +103,23 @@ export function AppSidebar({
           <Nav />
         )}
       </aside>
-      <div className="flex items-center justify-between border-b border-border px-4 py-3 md:hidden">
+      <div className="flex items-center justify-between border-b border-border bg-[var(--chrome)] px-4 py-3 md:hidden">
         <Link href="/app" className="font-serif text-lg text-gold">
           {BRAND_SHORT}
         </Link>
-        <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-          <SheetTrigger asChild>
-            <Button variant="secondary" size="icon" className="h-11 w-11" aria-label="Open menu">
-              <Menu className="h-5 w-5" />
-            </Button>
-          </SheetTrigger>
-          <SheetContent>
-            <Nav onNavigate={() => setMenuOpen(false)} />
-          </SheetContent>
-        </Sheet>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+            <SheetTrigger asChild>
+              <Button variant="secondary" size="icon" className="h-11 w-11" aria-label="Open menu">
+                <Menu className="h-5 w-5" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent>
+              <Nav onNavigate={() => setMenuOpen(false)} />
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
     </>
   );

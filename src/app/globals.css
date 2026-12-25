@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-:root {
+:root,
+.dark {
   --background: #070707;
   --foreground: #f6f1e8;
   --card: rgba(16, 16, 18, 0.72);
@@ -8,6 +9,18 @@
   --border: rgba(198, 161, 91, 0.22);
   --gold: #c9a35a;
   --gold-hover: #ddb86a;
+  --chrome: rgba(0, 0, 0, 0.55);
+}
+
+.light {
+  --background: #f7f1e6;
+  --foreground: #1c1610;
+  --card: rgba(255, 252, 246, 0.92);
+  --muted: #6d6256;
+  --border: rgba(140, 100, 36, 0.32);
+  --gold: #8a5a16;
+  --gold-hover: #6d4510;
+  --chrome: rgba(255, 252, 246, 0.88);
 }
 
 @theme inline {
@@ -50,10 +63,15 @@ h3,
 }
 
 .glass-panel {
-  background: rgba(10, 10, 12, 0.72);
-  border: 1px solid rgba(201, 163, 90, 0.28);
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
   backdrop-filter: blur(8px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+}
+
+html.light .shop-stage {
+  opacity: 0.22;
 }
 
 .shop-reel {
